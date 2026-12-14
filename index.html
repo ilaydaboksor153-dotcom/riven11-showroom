@@ -1,161 +1,755 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIVEN11 — Digital Showroom</title>
 
-<title>RIVEN11 - Digital Showroom</title>
-
-<script type="module"
-src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
-</script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
 <style>
+*{box-sizing:border-box}
 
-body {
-    margin: 0;
-    background: #79648C;
-    color: white;
-    font-family: Arial, sans-serif;
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at 50% 45%,#957DAA,#79648C 45%,#493653 100%);
+color:white;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+header{
+background:#18141D;
+padding:25px 40px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.logo{
+font-size:34px;
+font-weight:900;
+letter-spacing:-1px;
+}
+
+.tagline{
+border-left:1px solid #ffffff50;
+padding-left:20px;
+font-size:11px;
+letter-spacing:2px;
+color:#d7c6e4;
+}
+
+.edition{
+font-size:12px;
+letter-spacing:3px;
+white-space:nowrap;
+}
+
+.heading{
+text-align:center;
+padding:25px 15px 10px;
+}
+
+h1{
+font-size:clamp(28px,4vw,48px);
+margin:10px 0;
+letter-spacing:-1px;
+}
+
+.subtitle{
+font-size:12px;
+letter-spacing:4px;
+color:#E8DDED;
+}
+
+.showroom{
+display:grid;
+grid-template-columns:220px minmax(0,1fr) 260px;
+align-items:center;
+gap:30px;
+max-width:1550px;
+margin:auto;
+padding:20px 45px 40px;
+}
+
+.collection{
+border-top:1px solid #ffffff40;
+border-bottom:1px solid #ffffff40;
+padding:22px 0;
+}
+
+.label{
+font-size:11px;
+letter-spacing:2px;
+color:#dfd0e9;
+margin-bottom:20px;
+}
+
+.menu-item{
+display:block;
+width:100%;
+text-align:left;
+background:transparent;
+border:0;
+border-left:2px solid transparent;
+color:#ded3e5;
+padding:14px 12px;
+font-size:13px;
+letter-spacing:1px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.menu-item:hover{
+color:white;
+background:#ffffff09;
+}
+
+.menu-item.selected{
+color:#8CEBFF;
+border-left-color:#8CEBFF;
+background:#ffffff0b;
+font-weight:bold;
+text-shadow:0 0 12px #8CEBFF88;
+}
+
+.menu-footer{
+font-size:9px;
+letter-spacing:2px;
+color:#d7c8e0;
+margin:22px 0 0;
+}
+
+.center{
+text-align:center;
+min-width:0;
+}
+
+#name{
+font-size:26px;
+letter-spacing:3px;
+margin:0 0 10px;
+}
+
+.stage{
+position:relative;
+width:100%;
+isolation:isolate;
+}
+
+.ring{
+position:absolute;
+width:75%;
+aspect-ratio:1;
+max-width:430px;
+border:1px solid #ffffff17;
+border-radius:50%;
+left:50%;
+top:47%;
+transform:translate(-50%,-50%);
+pointer-events:none;
+z-index:-1;
+}
+
+.ring.second{
+width:87%;
+max-width:490px;
+border-color:#ffffff0c;
+}
+
+model-viewer{
+display:block;
+width:86%;
+height:clamp(320px,47vh,480px);
+margin:auto;
+pointer-events:none;
+--poster-color:transparent;
+--progress-bar-color:#8CEBFF;
+}
+
+.platform{
+position:relative;
+width:65%;
+max-width:340px;
+height:43px;
+margin:-8px auto 0;
+background:linear-gradient(180deg,#655071,#34283f);
+border-radius:50%;
+border-bottom:8px solid #8CEBFF;
+box-shadow:0 10px 25px #8CEBFF65;
+}
+
+.arrow{
+position:absolute;
+top:45%;
+transform:translateY(-50%);
+width:49px;
+height:49px;
+border:1px solid #ffffff90;
+border-radius:50%;
+background:transparent;
+color:white;
+font-size:33px;
+cursor:pointer;
+z-index:3;
+transition:0.2s;
+}
+
+.prev{left:0}
+.next{right:0}
+
+.arrow:hover{
+color:#8CEBFF;
+border-color:#8CEBFF;
+box-shadow:0 0 15px #8CEBFF70;
+}
+
+.controls{
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:30px;
+}
+
+.control{
+width:145px;
+max-width:45%;
+padding:16px 10px;
+font-size:17px;
+font-weight:bold;
+letter-spacing:2px;
+color:white;
+border:1px solid white;
+border-radius:5px;
+background:transparent;
+cursor:pointer;
+transition:0.2s;
+}
+
+.control.active{
+color:#8CEBFF;
+border-color:#8CEBFF;
+text-shadow:0 0 10px #8CEBFF;
+box-shadow:0 0 18px #8CEBFF88;
+}
+
+.control:disabled{
+opacity:0.5;
+cursor:default;
+}
+
+.story-panel{
+min-height:290px;
+border-left:1px solid #ffffff40;
+padding-left:25px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+#story{
+opacity:0;
+visibility:hidden;
+transform:translateY(12px);
+transition:opacity 0.4s,transform 0.4s,visibility 0.4s;
+}
+
+#story.visible{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+#slogan{
+font-size:25px;
+line-height:1.3;
+margin:0 0 20px;
+}
+
+#description{
+font-size:15px;
+line-height:1.8;
+color:#f0e7f5;
+margin:0;
+}
+
+.story-line{
+width:55px;
+height:2px;
+background:#8CEBFF;
+margin:0 0 20px;
+box-shadow:0 0 10px #8CEBFF;
+}
+
+#dots{
+display:flex;
+justify-content:center;
+gap:5px;
+margin-top:23px;
+}
+
+.dot{
+padding:7px;
+border:0;
+background:transparent;
+cursor:pointer;
+}
+
+.dot span{
+display:block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#ffffff50;
+}
+
+.dot.selected span{
+background:#8CEBFF;
+box-shadow:0 0 10px #8CEBFF;
+}
+
+#counter{
+font-size:11px;
+letter-spacing:3px;
+color:#e2d4eb;
+margin-top:8px;
+}
+
+#status{
+position:absolute;
+top:43%;
+left:12%;
+right:12%;
+font-size:12px;
+letter-spacing:1px;
+pointer-events:none;
+z-index:2;
+}
+
+button:focus-visible{
+outline:2px solid #8CEBFF;
+outline-offset:3px;
+}
+
+@media(max-width:1050px){
+.showroom{
+grid-template-columns:175px minmax(0,1fr) 210px;
+gap:18px;
+padding:15px 22px 30px;
+}
+.menu-item{font-size:11px}
+#slogan{font-size:21px}
+#description{font-size:14px}
+.story-panel{padding-left:15px}
+}
+
+@media(max-width:760px){
+header{
+padding:18px;
+gap:10px;
+flex-wrap:wrap;
+}
+.logo{font-size:26px}
+.brand{gap:10px}
+.tagline{
+font-size:9px;
+padding-left:10px;
+letter-spacing:1px;
+}
+.edition{
+font-size:10px;
+letter-spacing:1px;
+}
+.heading{padding:18px 10px 10px}
+.subtitle{font-size:10px;letter-spacing:2px}
+
+.showroom{
+display:flex;
+flex-direction:column;
+gap:25px;
+padding:10px 18px 35px;
+}
+.collection{
+width:100%;
+padding:12px 0;
+}
+#menu{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:3px;
+}
+.menu-item{
+padding:9px 10px;
+font-size:11px;
+}
+.label{margin-bottom:10px}
+.menu-footer{display:none}
+.center{width:100%}
+#name{font-size:22px}
+model-viewer{height:340px;width:85%}
+.platform{height:34px}
+.arrow{width:38px;height:38px;font-size:26px}
+.control{font-size:15px;padding:14px 10px}
+.story-panel{
+width:100%;
+min-height:220px;
+border-left:0;
+border-top:1px solid #ffffff40;
+padding:22px 10px;
+text-align:center;
+}
+.story-line{margin:0 auto 15px}
+#description{line-height:1.7}
+} .heading h1 {
+    color: #18141D;
+    font-weight: 900; transform: translateX(-15px);
+}
+
+.heading .subtitle {
     text-align: center;
-}
-
-header {
-    background: #18141D;
-    padding: 25px 40px;
-    font-size: 32px;
-    font-weight: bold;
-    text-align: left;
-}
-
-h1 {
-    font-size: 48px;
-    margin-top: 40px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
+    font-size: 14px;
+    margin: 12px auto;
     letter-spacing: 3px;
+    padding-left: 0;
+transform: translateX(-15px);
+}
+
+.collection .label {
+    text-align: center;
+    font-size: 12px;
+}
+
+.menu-item {
     font-size: 14px;
 }
 
-.product {
-    width: 360px;
-    max-width: 95%;
-    margin: 40px auto;
+.menu-footer {
+    text-align: center;
+    font-size: 10px;
 }
 
-h2 {
-    font-size: 25px;
-    letter-spacing: 2px;
-}
+@media (min-width: 761px) {
+    .collection {
+        position: relative;
+        top: -40px;
+    }
 
-model-viewer {
-    width: 100%;
-    height: 320px;
-    background: transparent;
+    .story-panel {
+        position: relative;
+        top: -40px;
+    }
+}.heading .subtitle,
+#name {
+    color: #18141D;
 }
-
-.platform {
-    width: 220px;
-    height: 35px;
-    margin: -20px auto 25px;
-    border-radius: 50%;
-    background: #45334F;
-    border-bottom: 8px solid #8CEBFF;
-    box-shadow: 0 8px 20px #8CEBFF66;
-}
-
-button {
-    background: transparent;
-    border: 1px solid white;
-    color: white;
-    padding: 12px 25px;
-    margin: 5px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-button.active {
-    color: #8CEBFF;
-    border-color: #8CEBFF;
-    text-shadow: 0 0 10px #8CEBFF;
-    box-shadow: 0 0 12px #8CEBFF;
-}
-
-#story {
-    visibility: hidden;
-    font-size: 19px;
-    line-height: 1.5;
-    margin-top: 20px;
-}
-
 </style>
 </head>
 
 <body>
 
-<header>RIVEN11</header>
+<header>
+<div class="brand">
+<div class="logo">RIVEN11</div>
+<div class="tagline">NO PAST. JUST 11.</div>
+</div>
+<div class="edition">DROP 01 — 2026</div>
+</header>
 
+<div class="heading">
 <h1>DIGITAL SHOWROOM</h1>
-<p class="subtitle">DROP 01 — NOW WEAR THE STORY.</p>
+<p class="subtitle">NOW WEAR THE STORY.</p>
+</div>
 
-<div class="product">
+<main class="showroom">
 
-<h2>BAD HABIT</h2>
+<nav class="collection" aria-label="Collection">
+<div class="label">EXPLORE THE COLLECTION</div>
+<div id="menu"></div>
+<p class="menu-footer">8 DESIGNS — ONE COLLECTION</p>
+</nav>
 
-<model-viewer
-    id="shirt"
-  src="bad habit blend.glb"
-    alt="BAD HABIT T-shirt"
-    camera-controls
-    disable-zoom
-    interaction-prompt="none"
-    rotation-per-second="45deg"
-    shadow-intensity="1"
-    exposure="1">
-</model-viewer>
+<section class="center">
+
+<h2 id="name">BAD HABIT</h2>
+
+<div class="stage">
+
+<div class="ring"></div>
+<div class="ring second"></div>
+
+<button class="arrow prev" id="prev" aria-label="Previous T-shirt">&#8249;</button>
+
+<div id="viewer"></div>
+
+<div id="status" role="status">Loading 3D T-shirt...</div>
+
+<button class="arrow next" id="next" aria-label="Next T-shirt">&#8250;</button>
 
 <div class="platform"></div>
 
-<button id="start" onclick="startRotation()">
-START
-</button>
-
-<button id="pause" onclick="pauseRotation()">
-PAUSE
-</button>
-
-<p id="story">
-You knew better.<br>
-Still came back.
-</p>
-
 </div>
+
+<div class="controls">
+<button class="control" id="start" disabled>START</button>
+<button class="control" id="pause" disabled>PAUSE</button>
+</div>
+
+<div id="dots"></div>
+<div id="counter">01 / 08</div>
+
+</section>
+
+<aside class="story-panel">
+<div id="story" aria-hidden="true">
+<div class="label">THE STORY</div>
+<h3 id="slogan"></h3>
+<div class="story-line"></div>
+<p id="description"></p>
+</div>
+</aside>
+
+</main>
 
 <script>
 
-const shirt = document.getElementById("shirt");
-const story = document.getElementById("story");
-const start = document.getElementById("start");
-const pause = document.getElementById("pause");
+const products = [
 
-function startRotation() {
-    shirt.autoRotate = true;
-    story.style.visibility = "visible";
-    start.classList.add("active");
-    pause.classList.remove("active");
+{
+name:"BAD HABIT",
+file:"bad habit blend.glb",
+slogan:"You knew better. Still came back.",
+story:"Some things are hard to leave behind, even when you know they are not good for you. BAD HABIT represents the struggle between knowing when to stop and choosing to return."
+},
+
+{
+name:"DIAMOND MUTED",
+file:"diamond muted blend.glb",
+slogan:"Her silence cuts deeper than words.",
+story:"Her silence is not a sign of weakness. Behind the diamonds and the beauty, there is a strength that needs no explanation. She knows her value without needing to prove it to anyone."
+},
+
+{
+name:"FORGIVEN",
+file:"forgiven blend.glb",
+slogan:"Forgive but don't forget.",
+story:"Forgiveness does not mean erasing what happened. It means choosing peace without forgetting the lessons that pain has taught you. Some scars remain, not to hurt you again, but to remind you how far you have come."
+},
+
+{
+name:"R11 CORE",
+file:"r11 core blend.glb",
+slogan:"Born in chaos. Worn like armor.",
+story:"Every struggle leaves a mark, and every mark becomes part of who you are. R11 CORE represents turning chaos into strength and wearing your identity like armor. What once broke you can become what protects you."
+},
+
+{
+name:"SILENT FORCE",
+file:"silent force blend.glb",
+slogan:"Silence hits louder.",
+story:"Real strength does not always make noise. Sometimes, the most powerful response is to remain silent and let your actions speak. SILENT FORCE represents the confidence of knowing that your presence is enough."
+},
+
+{
+name:"SPIKED HALO",
+file:"spiked halo blend.glb",
+slogan:"Not every angel comes to save you.",
+story:"Beautiful appearances can hide dangerous intentions. A halo does not always represent innocence, and sharp edges are not always a sign of darkness. SPIKED HALO explores the hidden contrast between beauty, danger, and trust."
+},
+
+{
+name:"STRIKE MODE",
+file:"strike mode blend.glb",
+slogan:"Eyes locked. Game over.",
+story:"Like a panther waiting for the right moment, true power comes from focus and patience. STRIKE MODE represents determination, instinct, and the confidence to make your move when the time is right."
+},
+
+{
+name:"THE MASK",
+file:"the mask blend.glb",
+slogan:"Some masks protect more than faces.",
+story:"A mask can hide more than an identity. It can protect memories, emotions, and parts of ourselves that we are not ready to reveal. THE MASK represents the invisible walls we build to protect what lies underneath."
 }
 
-function pauseRotation() {
-    shirt.autoRotate = false;
-    story.style.visibility = "hidden";
-    pause.classList.add("active");
-    start.classList.remove("active");
+];
+
+let current=0;
+let shirt;
+let request=0;
+
+const get=id=>document.getElementById(id);
+
+const viewer=get("viewer");
+const story=get("story");
+const start=get("start");
+const pause=get("pause");
+const status=get("status");
+const menu=get("menu");
+const dots=get("dots");
+
+const folder=location.hostname.endsWith(".github.io")
+?"":"models/";
+
+function showProduct(index){
+
+current=(index+products.length)%products.length;
+
+const product=products[current];
+const token=++request;
+
+if(shirt){
+shirt.autoRotate=false;
 }
+
+story.classList.remove("visible");
+story.setAttribute("aria-hidden","true");
+
+start.classList.remove("active");
+pause.classList.remove("active");
+
+start.disabled=true;
+pause.disabled=true;
+
+get("name").textContent=product.name;
+get("slogan").textContent=product.slogan;
+get("description").textContent=product.story;
+
+get("counter").textContent=
+String(current+1).padStart(2,"0")+" / 08";
+
+status.textContent="Loading 3D T-shirt...";
+status.style.display="block";
+
+const model=document.createElement("model-viewer");
+
+shirt=model;
+
+model.setAttribute("alt",product.name+" T-shirt");
+model.setAttribute("interaction-prompt","none");
+model.setAttribute("auto-rotate-delay","0");
+model.setAttribute("rotation-per-second","45deg");
+model.setAttribute("shadow-intensity","1");
+model.setAttribute("exposure","1");
+model.setAttribute("loading","eager");
+model.setAttribute("reveal","auto");
+
+model.addEventListener("load",()=>{
+
+if(token!==request)return;
+
+status.style.display="none";
+start.disabled=false;
+pause.disabled=false;
+
+});
+
+model.addEventListener("error",()=>{
+
+if(token!==request)return;
+
+status.textContent="Unable to load model. Please check your connection.";
+
+});
+
+viewer.replaceChildren(model);
+
+model.setAttribute("src",folder+encodeURIComponent(product.file));
+
+document.querySelectorAll(".menu-item").forEach((item,i)=>{
+
+item.classList.toggle("selected",i===current);
+item.setAttribute("aria-current",String(i===current));
+
+});
+
+document.querySelectorAll(".dot").forEach((dot,i)=>{
+
+dot.classList.toggle("selected",i===current);
+dot.setAttribute("aria-current",String(i===current));
+
+});
+
+}
+
+start.addEventListener("click",()=>{
+
+if(!shirt)return;
+
+shirt.autoRotate=true;
+
+story.classList.add("visible");
+story.setAttribute("aria-hidden","false");
+
+start.classList.add("active");
+pause.classList.remove("active");
+
+});
+
+pause.addEventListener("click",()=>{
+
+if(!shirt)return;
+
+shirt.autoRotate=false;
+
+story.classList.remove("visible");
+story.setAttribute("aria-hidden","true");
+
+pause.classList.add("active");
+start.classList.remove("active");
+
+});
+
+get("prev").addEventListener("click",()=>{
+
+showProduct(current-1);
+
+});
+
+get("next").addEventListener("click",()=>{
+
+showProduct(current+1);
+
+});
+
+products.forEach((product,index)=>{
+
+const item=document.createElement("button");
+
+item.className="menu-item";
+item.textContent=product.name;
+
+item.addEventListener("click",()=>{
+
+if(index!==current)showProduct(index);
+
+});
+
+menu.appendChild(item);
+
+const dot=document.createElement("button");
+
+dot.className="dot";
+dot.innerHTML="<span></span>";
+dot.setAttribute("aria-label",product.name);
+
+dot.addEventListener("click",()=>{
+
+if(index!==current)showProduct(index);
+
+});
+
+dots.appendChild(dot);
+
+});
+
+showProduct(0);
 
 </script>
 
